@@ -4,9 +4,11 @@ Eerste versie van een gedeelde werkplek voor meerdere bedrijven: wie doet wat, p
 
 ## Bekijken
 
-Download `index.html` en open het in je browser. Er is niets te installeren.
+**[Open de Samenwerkplek](https://skaslan3.github.io/samenwerkplek/)**
 
-Buiten Claude draait de pagina als voorbeeld met verzonnen gegevens. Je kunt alles uitproberen, maar wijzigingen worden niet bewaard.
+Je hoeft niets te downloaden of te installeren.
+
+Op deze link draait de pagina als voorbeeld met verzonnen gegevens. Je kunt alles uitproberen, maar wijzigingen worden niet bewaard.
 
 ## Hoe het werkt
 
