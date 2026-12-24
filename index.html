@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Samenwerkplek</title>
+<meta name="claude:search" content="Een gedeelde werkplek voor medewerkers van meerdere bedrijven. Je ziet per persoon waaraan die werkt, per bedrijf welke projecten lopen, welk bestand de actuele versie is en wie akkoord is met een afspraak. Zwart-wit met rood voor wat aandacht vraagt. Ook wel: takenbord, projectoverzicht, teamplanner, zoals Trello of Planner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f4f4f4);--mid:light-dark(#5c5c5c,#a8a8a8);--lijn:light-dark(#d9d9d9,#333);--vlak:light-dark(#f1f1f1,#1c1c1c);--rood:#d90429;--roodt:light-dark(#c00023,#ff6b7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{padding-inline:max(16px,calc((100vw - 1240px)/2))}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.1;margin:0;overflow-wrap:break-word}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:24px}h3{font-size:18px}p{margin:0}
+a{color:inherit}small,.k{font-size:14px;color:var(--mid)}
+button,select,input,textarea{font:inherit;color:inherit;min-height:44px;border-radius:0}
+button{background:none;border:1px solid var(--ink);padding:8px 14px;cursor:pointer;font-weight:600}
+button:hover{background:var(--vlak)}
+button.vol{background:var(--ink);color:var(--bg)}button.vol:hover{opacity:.85}
+button.los{border:0;padding:8px 0;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}button.los:hover{background:none;text-decoration-thickness:2px}
+select,input,textarea{background:var(--bg);border:1px solid var(--mid);padding:8px 10px;width:100%}
+:focus-visible{outline:3px solid var(--roodt);outline-offset:2px}
+header{background:#0e0e0e;color:#fff;border-bottom:1px solid #333}
+header .top{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding-block:10px 0}
+header b{font-size:20px;font-weight:800;font-stretch:112%}
+nav{display:flex;overflow-x:auto;gap:22px}nav a{flex:none;color:#cfcfcf;text-decoration:none;padding:12px 0 10px;border-bottom:4px solid transparent;font-weight:600}
+nav a[aria-current]{color:#fff;border-color:#ff2d4a}
+#filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;padding-block:16px}
+label{display:block;font-size:14px;color:var(--mid)}label>*{margin-top:4px;font-size:16px;color:var(--ink)}
+#nota{background:var(--vlak);padding-block:10px;font-size:15px}
+main{padding-block:20px 72px;min-height:60vh}
+.kop{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:end;margin-bottom:22px}
+.alarm{background:var(--rood);color:#fff;display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 28px;padding:22px;margin-bottom:28px}
+.alarm strong{font-size:88px;line-height:.85;font-weight:800;font-stretch:112%;display:block;margin-bottom:8px}
+.alarm ul{list-style:none;margin:0;padding:0}.alarm li{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #ffffff70}.alarm li:first-child{border:0;padding-top:0}
+.alarm li div{flex:1 1 260px}.alarm button{border-color:#fff}.alarm button:hover{background:#fff;color:#0e0e0e}.alarm .los:hover{background:none;color:#fff}
+.alarm .los{padding:0;min-height:30px;border:0}
+.rij{display:grid;grid-template-columns:250px minmax(0,1fr);gap:4px 28px;border-top:3px solid var(--ink);padding:14px 0 18px}
+.taak{display:grid;grid-template-columns:minmax(0,1fr) 130px 150px;gap:4px 16px;align-items:center;border-bottom:1px solid var(--lijn);padding:6px 0}.taak:last-child{border:0}
+.taak .los{padding:2px 0;min-height:32px;font-weight:600}
+.rood{color:var(--roodt);font-weight:700}
+.groep{margin-bottom:36px}.groep>h2{border-top:3px solid var(--ink);padding:12px 0}
+.proj{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 170px;gap:6px 28px;padding:14px 0;border-top:1px solid var(--lijn);align-items:center}
+.proj a{font-weight:700;font-size:18px}
+.balk{height:8px;background:var(--lijn);margin-top:6px}.balk i{display:block;height:100%;background:var(--ink)}
+.best{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:6px 28px;padding:14px 0;border-top:1px solid var(--lijn);align-items:center}
+.best b{overflow-wrap:anywhere}.act{display:flex;flex-wrap:wrap;gap:4px 16px}
+.afs{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px 28px;border-top:3px solid var(--ink);padding:16px 0 24px}.afs p.t{font-size:20px;line-height:1.35;font-weight:600;overflow-wrap:break-word}
+.leeg{padding:22px;background:var(--vlak)}.leeg button{margin-top:12px}
+.lijst{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--lijn);padding:6px 0;align-items:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+dialog{border:3px solid var(--ink);background:var(--bg);color:var(--ink);padding:22px;width:min(540px,calc(100vw - 24px));max-height:90dvh;overflow:auto}dialog::backdrop{background:#000a}
+form{display:grid;gap:14px;margin-top:16px}.knop{display:flex;flex-wrap:wrap;gap:10px}
+#toast{position:fixed;bottom:16px;left:16px;right:16px;margin:auto;max-width:520px;background:#0e0e0e;color:#fff;border:1px solid #777;padding:10px 16px;display:flex;justify-content:space-between;gap:14px;align-items:center;z-index:9}#toast button{border-color:#fff}#toast button:hover{background:#333}
+@media(max-width:760px){.rij,.alarm,.proj,.best,.afs,.duo{grid-template-columns:minmax(0,1fr)}#filters{grid-template-columns:1fr 1fr}#filters label:first-child{grid-column:1/-1}.taak{grid-template-columns:minmax(0,1fr) 140px}.taak>:first-child{grid-column:1/-1}.alarm{padding:16px}.alarm strong{font-size:64px}}
+</style></head><body>
+<header class="band"><div class="top"><b>Samenwerkplek</b><nav id="nav" aria-label="Onderdelen"></nav></div></header>
+<div id="nota" class="band" role="status" hidden></div>
+<div id="filters" class="band">
+<label>Zoeken<input id="zoek" type="search" placeholder="Persoon, project, taak of bestand"></label>
+<label>Bedrijf<select id="bedrijf"></select></label>
+<label>Ik ben<select id="ik"></select></label></div>
+<main id="main" class="band"><p>De werkplek wordt geladen…</p></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COLS=['bedrijven','mensen','projecten','taken','bestanden','afspraken'];
+const VIEWS={wie:'Wie doet wat',projecten:'Projecten',bestanden:'Bestanden',afspraken:'Afspraken',beheer:'Beheer'};
+const TS={todo:'Te doen',bezig:'Bezig',vast:'Loopt vast',klaar:'Klaar'},PS={loopt:'Loopt',pauze:'Gepauzeerd',klaar:'Afgerond'};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dag=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||'');return m?new Date(m[1],m[2]-1,m[3]).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):''};
+const nid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
+const ls={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+// Voorbeeldgegevens: verzonnen mensen en projecten, herkenbaar aan vb:true
+const voorbeeld=()=>{const o={bedrijven:{b1:{naam:'QuestControl'},b2:{naam:'Voorbeeldbedrijf Noord'},b3:{naam:'Voorbeeldbedrijf Zuid'}},
+mensen:{m1:{naam:'Anna',rol:'Projectleider',bedrijf:'b1'},m2:{naam:'Bram',rol:'Planning',bedrijf:'b1'},m3:{naam:'Chantal',rol:'Administratie',bedrijf:'b2'},m4:{naam:'Daan',rol:'Techniek',bedrijf:'b2'},m5:{naam:'Esra',rol:'Verkoop',bedrijf:'b3'},m6:{naam:'Finn',rol:'Magazijn',bedrijf:'b3'}},
+projecten:{p1:{naam:'Voorbeeld: nieuwe website',bedrijf:'b1',lead:'m1',status:'loopt',deadline:dag(35),doel:'Eén website waarop klanten alle diensten vinden.'},p2:{naam:'Voorbeeld: verhuizing magazijn',bedrijf:'b3',lead:'m6',status:'loopt',deadline:dag(21),doel:'Over naar de nieuwe hal zonder dag stilstand.'},p3:{naam:'Voorbeeld: offerte grote klant',bedrijf:'b2',lead:'m3',status:'loopt',deadline:dag(8),doel:'Eén gezamenlijke offerte van twee bedrijven.'}},
+taken:{t1:{titel:'Teksten voor de homepage schrijven',project:'p1',wie:'m1',status:'bezig',deadline:dag(6)},t2:{titel:'Foto’s van het team verzamelen',project:'p1',wie:'m5',status:'todo',deadline:dag(12)},t3:{titel:'Planning verhuisdagen maken',project:'p2',wie:'m2',status:'bezig',deadline:dag(4)},t4:{titel:'Stroompunten nieuwe hal controleren',project:'p2',wie:'m4',status:'vast',nodig:'Sleutel van de nieuwe hal. Finn regelt dit met de verhuurder.',deadline:dag(2)},t5:{titel:'Voorraad tellen',project:'p2',wie:'m6',status:'bezig',deadline:dag(9)},t6:{titel:'Prijzen samenvoegen in één offerte',project:'p3',wie:'m3',status:'vast',nodig:'Akkoord van de directie op de korting.',deadline:dag(-1)},t7:{titel:'Klant bellen over de wensen',project:'p3',wie:'m5',status:'klaar',deadline:dag(-3)},t8:{titel:'Oude website nalopen',project:'p1',wie:'m2',status:'klaar',deadline:dag(-5)}},
+bestanden:{f1:{naam:'Offerte grote klant',project:'p3',versie:3,door:'m3',datum:dag(-1),url:'',oud:[{versie:2,door:'m5',datum:dag(-4),url:''},{versie:1,door:'m3',datum:dag(-9),url:''}]},f2:{naam:'Plattegrond nieuwe hal',project:'p2',versie:1,door:'m6',datum:dag(-7),url:'',oud:[]},f3:{naam:'Teksten website',project:'p1',versie:2,door:'m1',datum:dag(-2),url:'',oud:[{versie:1,door:'m1',datum:dag(-10),url:''}]}},
+afspraken:{a1:{tekst:'Het magazijn verhuist op vrijdag en zaterdag. Op maandag is alles weer open.',project:'p2',door:'m6',datum:dag(-3),akkoord:{m6:dag(-3),m2:dag(-2)}},a2:{tekst:'De klant krijgt één aanspreekpunt: Chantal. Anderen sturen vragen naar haar door.',project:'p3',door:'m3',datum:dag(-6),akkoord:{m3:dag(-6),m5:dag(-5)}}}};
+for(const c of COLS)for(const i in o[c])o[c][i].vb=true;return o};
+let S=null,db=null,assets=null,mode='laden',ik=ls.get('sw-ik'),filt='',q='',cur=null,tt;
+const L=c=>Object.entries(S[c]).map(([id,d])=>({...d,id})),N=(c,id,alt)=>S[c][id]?.naam||alt;
+const byN=(a,b)=>String(a.naam).localeCompare(String(b.naam),'nl');
+const wie=id=>N('mensen',id,'Nog niemand'),pj=id=>N('projecten',id,'Zonder project');
+const pb=id=>S.projecten[id]?.bedrijf;
+const has=(...x)=>!q||x.join(' ').toLowerCase().includes(q);
+const laat=t=>t.deadline&&t.deadline<dag(0)&&t.status!=='klaar';
+const dl=t=>t.deadline?`<span class="${laat(t)?'rood':'k'}">${laat(t)?'Te laat: ':''}${fmt(t.deadline)}</span>`:'<span></span>';
+const deel=a=>{const s=new Set;if(S.projecten[a.project]){const l=S.projecten[a.project].lead;if(l)s.add(l);L('taken').forEach(t=>t.project===a.project&&t.wie&&s.add(t.wie))}else L('mensen').forEach(m=>s.add(m.id));if(a.door)s.add(a.door);return[...s].filter(i=>S.mensen[i])};
+const opts=(o,v)=>o.map(([k,n])=>`<option value="${E(k)}"${k===(v??'')?' selected':''}>${E(n)}</option>`).join('');
+const btn=(a,t,x='',c='')=>`<button type="button" class="${c}" data-a="${a}" ${x}>${t}</button>`;
+const X=(c,id)=>`data-c="${c}" data-id="${E(id||'')}"`;
+function toast(t,undo){$('toast').innerHTML=`<span>${E(t)}</span>`;if(undo){const b=document.createElement('button');b.textContent='Ongedaan maken';b.onclick=()=>{$('toast').hidden=true;undo()};$('toast').append(b)}$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
+async function wr(c,id,d,how='set'){
+ if(mode!=='db'){if(how==='delete')delete S[c][id];else if(how==='update')S[c][id]={...S[c][id],...d,...(d.akkoord?{akkoord:{...S[c][id].akkoord,...d.akkoord}}:{})};else S[c][id]=d;render();return true}
+ try{const r=db.doc(c+'/'+id);await(how==='delete'?r.delete():r[how](d));return true}
+ catch(e){toast(e?.code==='quota_exceeded'?'Niet opgeslagen: de opslag is vol.':'Niet opgeslagen. Je hebt misschien alleen leesrechten, of de verbinding viel weg.');return false}}
+const schoon=d=>{const{id,vb,...r}=d;return r};
+
+function taakrij(t,metWie){return`<div class="taak"><div>${btn('edit',E(t.titel),X('taken',t.id),'los')}<br><small>${metWie?E(wie(t.wie)):`<a href="#project-${E(t.project)}">${E(pj(t.project))}</a>, ${E(N('bedrijven',pb(t.project),'geen bedrijf'))}`}</small>${t.status==='vast'&&t.nodig?`<br><small class="rood">Nodig: ${E(t.nodig)}</small>`:''}</div>${dl(t)}<select data-st="${E(t.id)}" aria-label="Status van ${E(t.titel)}">${opts(Object.entries(TS),t.status)}</select></div>`}
+const kop=(t,a)=>`<div class="kop"><h1>${t}</h1>${a||''}</div>`;
+const leeg=(t,a='')=>`<div class="leeg"><p>${t}</p>${a}</div>`;
+function vWie(){
+ const tk=L('taken').filter(t=>!filt||pb(t.project)===filt||S.mensen[t.wie]?.bedrijf===filt);
+ const v=tk.filter(t=>t.status==='vast'),open=tk.filter(t=>t.status==='bezig'||t.status==='vast');
+ let h=kop('Wie doet wat',btn('new','Taak toevoegen',X('taken'),'vol'));
+ if(v.length&&!q)h+=`<section class="alarm"><div><strong>${v.length}</strong>${v.length===1?'taak loopt':'taken lopen'} vast</div><ul>${v.map(t=>`<li><div>${btn('edit',E(t.titel),X('taken',t.id),'los')}<br>${E(wie(t.wie))}, ${E(pj(t.project))}${t.nodig?`<br>Nodig: ${E(t.nodig)}`:''}</div>${btn('los','Opgelost',X('taken',t.id))}</li>`).join('')}</ul></section>`;
+ const ms=L('mensen').sort(byN).map(m=>({m,t:open.filter(t=>t.wie===m.id)})).filter(({m,t})=>(!filt||m.bedrijf===filt||t.length)&&has(m.naam,m.rol,...t.map(t=>t.titel+' '+pj(t.project))));
+ h+=ms.map(({m,t})=>`<section class="rij"><div><h2>${E(m.naam)}</h2><small>${E([m.rol,N('bedrijven',m.bedrijf,'')].filter(Boolean).join(', '))}</small></div><div>${t.map(t=>taakrij(t)).join('')||`<div class="act"><span class="k" style="padding:10px 0">Geen lopende taak</span>${btn('new','Taak geven',X('taken')+` data-wie="${E(m.id)}"`,'los')}</div>`}</div></section>`).join('')||leeg(q?'Niemand gevonden met deze zoekopdracht.':'Er staan nog geen medewerkers in.',q?'':btn('new','Medewerker toevoegen',X('mensen'),'vol'));
+ const nie=tk.filter(t=>!S.mensen[t.wie]&&t.status!=='klaar'&&has(t.titel,pj(t.project)));
+ if(nie.length)h+=`<section class="rij"><h2>Nog niemand</h2><div>${nie.map(t=>taakrij(t)).join('')}</div></section>`;
+ return h}
+function vProj(){
+ let h=kop('Projecten',btn('new','Project toevoegen',X('projecten'),'vol'));
+ const bs=L('bedrijven').sort(byN).filter(b=>!filt||b.id===filt);if(!filt)bs.push({id:null,naam:'Zonder bedrijf'});
+ const s=bs.map(b=>{const ps=L('projecten').filter(p=>(b.id?p.bedrijf===b.id:!S.bedrijven[p.bedrijf])&&has(p.naam,p.doel,wie(p.lead),b.naam)).sort(byN);
+  if(!ps.length&&(q||!b.id))return'';
+  return`<section class="groep"><h2>${E(b.naam)}</h2>${ps.map(p=>{const t=L('taken').filter(t=>t.project===p.id),k=t.filter(t=>t.status==='klaar').length,v=t.filter(t=>t.status==='vast').length;
+   return`<div class="proj"><div><a href="#project-${E(p.id)}">${E(p.naam)}</a><br><small>${E(p.doel)}</small></div><div><small>${t.length?`${k} van ${t.length} taken klaar`:'Nog geen taken'}</small><div class="balk"><i style="width:${t.length?k/t.length*100:0}%"></i></div></div><div>${v?`<span class="rood">${v} loopt vast</span>`:E(PS[p.status]||'')}<br><small>${E(wie(p.lead))}${p.deadline?', '+fmt(p.deadline):''}</small></div></div>`}).join('')||'<p class="k">Nog geen projecten.</p>'}</section>`}).join('');
+ return h+(s||leeg(q?'Geen project gevonden.':'Voeg eerst een bedrijf toe.',q?'':btn('new','Bedrijf toevoegen',X('bedrijven'),'vol')))}
+function vProject(id){const p=S.projecten[id];if(!p)return leeg('Dit project bestaat niet meer. <a href="#projecten">Naar alle projecten</a>');
+ const t=L('taken').filter(t=>t.project===id),d=`data-project="${E(id)}"`;
+ return`<p><a href="#projecten">Alle projecten</a></p><br>`+kop(E(p.naam),`<div class="act">${btn('edit','Project wijzigen',X('projecten',id))}${btn('new','Taak toevoegen',X('taken')+d,'vol')}</div>`)+`<p>${E(p.doel)}</p><p class="k">${E(N('bedrijven',p.bedrijf,'Geen bedrijf'))}. Projectleider: ${E(wie(p.lead))}. ${E(PS[p.status]||'')}${p.deadline?', klaar op '+fmt(p.deadline):''}.</p><br>`
+ +Object.entries(TS).map(([k,n])=>{const x=t.filter(t=>t.status===k);return x.length?`<section class="rij"><h2${k==='vast'?' class="rood"':''}>${n}</h2><div>${x.map(t=>taakrij(t,1)).join('')}</div></section>`:''}).join('')+(t.length?'':leeg('Nog geen taken in dit project.'))
+ +`<br><section class="groep">${`<div class="kop"><h2>Bestanden</h2>${btn('new','Bestand toevoegen',X('bestanden')+d)}</div>`}${L('bestanden').filter(f=>f.project===id).map(best).join('')||'<p class="k">Nog geen bestanden.</p>'}</section><section class="groep"><div class="kop"><h2>Afspraken</h2>${btn('new','Afspraak vastleggen',X('afspraken')+d)}</div>${L('afspraken').filter(a=>a.project===id).map(afs).join('')||'<p class="k">Nog geen afspraken.</p>'}</section>`}
+const href=f=>/^https:\/\//i.test(f.url||'')?f.url:/^[\w-]+$/.test(f.blob||'')?'/_blob/'+f.blob:'';
+const lnk=(f,t)=>href(f)?`<a href="${E(href(f))}" target="_blank" rel="noopener">${t}</a>`:'<span class="k">Nog geen link</span>';
+function best(f){return`<div class="best"><div><b>${E(f.naam)}</b><br><small><a href="#project-${E(f.project)}">${E(pj(f.project))}</a></small>${f.oud?.length?`<details><summary class="k">Oudere versies (${f.oud.length})</summary>${f.oud.map(o=>`<small>Versie ${E(o.versie)}, ${E(wie(o.door))}, ${fmt(o.datum)} ${href(o)?lnk(o,'Openen'):''}</small><br>`).join('')}</details>`:''}</div><div><b>Versie ${E(f.versie)}</b> is actueel<br><small>${E(wie(f.door))}, ${fmt(f.datum)}</small></div><div class="act" style="align-items:center">${lnk(f,'Openen')}${btn('versie','Nieuwe versie',X('bestanden',f.id),'los')}${btn('edit','Wijzigen',X('bestanden',f.id),'los')}</div></div>`}
+function vBest(){const fs=L('bestanden').filter(f=>(!filt||pb(f.project)===filt)&&has(f.naam,pj(f.project),wie(f.door))).sort(byN);
+ return kop('Bestanden',btn('new','Bestand toevoegen',X('bestanden'),'vol'))+(fs.map(best).join('')||leeg(q?'Geen bestand gevonden.':'Nog geen bestanden. Voeg een link toe naar het document waar iedereen in werkt.'))}
+function afs(a){const d=deel(a),j=d.filter(i=>a.akkoord?.[i]),n=d.filter(i=>!a.akkoord?.[i]);
+ return`<article class="afs"><div><p class="t">${E(a.tekst)}</p><small>${S.projecten[a.project]?`<a href="#project-${E(a.project)}">${E(pj(a.project))}</a>`:'Voor iedereen'}. Vastgelegd door ${E(wie(a.door))} op ${fmt(a.datum)}.</small><br>${btn('edit','Wijzigen',X('afspraken',a.id),'los')}</div><div><h3>${j.length} van ${d.length} akkoord</h3>${n.length?`<p class="rood">Wacht op ${E(n.map(wie).join(', '))}</p>`:'<p>Iedereen zit op één lijn.</p>'}<br>${S.mensen[ik]?(a.akkoord?.[ik]?btn('oneens','Mijn akkoord intrekken',X('afspraken',a.id)):d.includes(ik)?btn('eens',`Akkoord als ${E(wie(ik))}`,X('afspraken',a.id),'vol'):''):'<small>Kies bovenaan wie je bent om akkoord te geven.</small>'}</div></article>`}
+function vAfs(){const as=L('afspraken').filter(a=>(!filt||!a.project||pb(a.project)===filt)&&has(a.tekst,pj(a.project),wie(a.door))).sort((a,b)=>String(b.datum).localeCompare(String(a.datum)));
+ return kop('Afspraken',btn('new','Afspraak vastleggen',X('afspraken'),'vol'))+(as.map(afs).join('')||leeg(q?'Geen afspraak gevonden.':'Nog geen afspraken. Leg vast wat besloten is, dan ziet iedereen wie akkoord is.'))}
+function vBeheer(){const li=(c,s)=>L(c).sort(byN).map(d=>`<div class="lijst"><div><b>${E(d.naam)}</b><br><small>${E(s(d))}</small></div>${btn('edit','Wijzigen',X(c,d.id),'los')}</div>`).join('');
+ return kop('Beheer')+`<div class="duo"><section><div class="kop"><h2>Bedrijven</h2>${btn('new','Toevoegen',X('bedrijven'))}</div>${li('bedrijven',b=>{const n=L('mensen').filter(m=>m.bedrijf===b.id).length;return n+(n===1?' medewerker':' medewerkers')})}</section><section><div class="kop"><h2>Medewerkers</h2>${btn('new','Toevoegen',X('mensen'))}</div>${li('mensen',m=>[m.rol,N('bedrijven',m.bedrijf,'')].filter(Boolean).join(', '))}</section></div>`}
+function render(){
+ if(!S)return;const vb=COLS.some(c=>L(c).some(d=>d.vb)),h=location.hash.slice(1),v=h.startsWith('project-')?'projecten':VIEWS[h]?h:'wie';
+ $('nav').innerHTML=Object.entries(VIEWS).map(([k,n])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${n}</a>`).join('');
+ if(filt&&!S.bedrijven[filt])filt='';
+ const hou=(el,h)=>{if(el._h!==h){el._h=h;el.innerHTML=h}};
+ hou($('bedrijf'),opts([['','Alle bedrijven'],...L('bedrijven').sort(byN).map(b=>[b.id,b.naam])]));$('bedrijf').value=filt;
+ hou($('ik'),opts([['','Kies je naam'],...L('mensen').sort(byN).map(m=>[m.id,m.naam])]));$('ik').value=S.mensen[ik]?ik:'';
+ $('nota').hidden=!(vb||mode==='demo');
+ $('nota').innerHTML=mode==='demo'?'Dit is een voorbeeld met verzonnen mensen en projecten. Je kunt alles uitproberen, maar wijzigingen worden hier niet bewaard.':'Alles waar ‘Voorbeeld’ voor staat is verzonnen, om te laten zien hoe het werkt. '+btn('wis','Voorbeelden wissen','','los');
+ $('filters').hidden=v==='beheer';
+ const y=scrollY,a=document.activeElement,key=a?.dataset?.st;
+ $('main').innerHTML=mode==='db'&&COLS.every(c=>!L(c).length)?kop('Begin met je bedrijven')+leeg('De werkplek is leeg. Voeg een bedrijf toe, daarna de medewerkers en projecten.',`<div class="act">${btn('new','Bedrijf toevoegen',X('bedrijven'),'vol')}${btn('vul','Voorbeelden laden')}</div>`):h.startsWith('project-')?vProject(h.slice(8)):{wie:vWie,projecten:vProj,bestanden:vBest,afspraken:vAfs,beheer:vBeheer}[v]();
+ if(key)document.querySelector(`[data-st="${CSS.escape(key)}"]`)?.focus({preventScroll:true});scrollTo(0,y)}
+
+const F={bedrijven:['bedrijf',[['naam','Naam van het bedrijf','text',1]]],
+mensen:['medewerker',[['naam','Naam','text',1],['rol','Functie','text'],['bedrijf','Bedrijf','bedrijven']]],
+projecten:['project',[['naam','Naam van het project','text',1],['doel','Wat is er klaar als het af is?','area'],['bedrijf','Bedrijf','bedrijven'],['lead','Projectleider','mensen'],['status','Status',PS],['deadline','Klaar op','date']]],
+taken:['taak',[['titel','Wat moet er gebeuren?','text',1],['project','Project','projecten'],['wie','Wie doet het?','mensen'],['status','Status',TS],['nodig','Wat is er nodig om verder te kunnen?','text'],['deadline','Klaar op','date']]],
+bestanden:['bestand',[['naam','Naam van het bestand','text',1],['project','Project','projecten'],['door','Van wie?','mensen'],['url','Link uit SharePoint of OneDrive (begint met https://)','url'],['file','Of upload een pdf, afbeelding of tekstbestand (max. 32 MB)','file']]],
+afspraken:['afspraak',[['tekst','Wat is er afgesproken?','area',1],['project','Project (leeg is voor iedereen)','projecten'],['door','Vastgelegd door','mensen']]]};
+function open(c,id,pre={},versie){
+ const o=id?S[c][id]:null;if(id&&!o)return;const v={...(o||{status:c==='taken'?'todo':'loopt',door:ik,...pre})};if(versie){v.url='';v.door=ik||v.door}
+ if(c==='projecten'&&!o&&filt)v.bedrijf=filt;Object.assign(v,pre);cur={c,id,versie,orig:o};
+ const f=F[c][1].filter(([k])=>!(k==='file'&&!assets)&&!(versie&&(k==='naam'||k==='project')));
+ $('dlg').innerHTML=`<h2 id="dt">${versie?'Nieuwe versie van '+E(o.naam):(o?'Wijzig ':'Nieuw: ')+F[c][0]}</h2><form id="frm">${f.map(([k,l,t,r])=>`<label id="l-${k}">${l}${t==='area'?`<textarea id="f-${k}" rows="3" ${r?'required':''}>${E(v[k])}</textarea>`:typeof t==='object'?`<select id="f-${k}">${opts(Object.entries(t),v[k])}</select>`:COLS.includes(t)?`<select id="f-${k}">${opts([['','Geen keuze'],...L(t).sort(byN).map(x=>[x.id,x.naam])],S[t][v[k]]?v[k]:'')}</select>`:`<input id="f-${k}" type="${t}" ${t==='file'?'accept=".pdf,.csv,.txt,.md,image/*"':`value="${E(v[k])}"`} ${t==='url'?'pattern="https://.*" title="Begin de link met https://"':''} ${r?'required':''}>`}</label>`).join('')}${c==='bestanden'&&!assets?'<small>Zet het bestand in SharePoint of OneDrive en plak hier de link.</small>':''}${c==='afspraken'&&o?'<small>Pas je de tekst of het project aan, dan moet iedereen opnieuw akkoord geven.</small>':''}<div class="knop"><button class="vol" id="ok">Opslaan</button>${btn('sluit','Annuleren')}${o&&!versie?btn('weg','Verwijderen',X(c,id)):''}</div></form>`;
+ if(c==='taken'){const s=()=>$('l-nodig').hidden=$('f-status').value!=='vast';$('f-status').onchange=s;s()}
+ $('frm').onsubmit=save;$('dlg').open||$('dlg').showModal()}
+const vals=()=>Object.fromEntries(F[cur.c][1].filter(([k])=>k!=='file'&&$('f-'+k)).map(([k])=>[k,$('f-'+k).value.trim()]));
+async function save(e){e.preventDefault();const{c,id,versie,orig}=cur,n=vals();$('ok').disabled=true;
+ // verder op de nieuwste stand, zodat werk van een collega niet verloren gaat
+ let d={...schoon((id&&S[c][id])||orig||{}),...n};const file=$('f-file')?.files[0];
+ if(F[c][1].some(([k,,,r])=>r&&k in n&&!n[k])){$('ok').disabled=false;return toast('Vul eerst het verplichte veld in.')}
+ if(c==='bestanden'){
+  if(versie&&!n.url&&!file){$('ok').disabled=false;return toast('Voeg een link of bestand toe voor de nieuwe versie.')}
+  if(versie){const o=S[c][id]||orig;d.oud=[{versie:o.versie,door:o.door,datum:o.datum,url:o.url||'',blob:o.blob||''},...(o.oud||[])];d.versie=(+o.versie||0)+1;d.blob='';d.datum=dag(0)}
+  if(!id){d.versie=1;d.oud=[];d.datum=dag(0)}
+  if(file)try{$('ok').textContent='Uploaden…';d.blob=(await assets.upload(file)).id;d.url=''}catch(x){$('ok').disabled=false;$('ok').textContent='Opslaan';return toast(x?.message||'Uploaden is niet gelukt.')}
+  else if(n.url)d.blob=''}
+ if(c==='afspraken'){if(!id){d.datum=dag(0);d.akkoord=d.door?{[d.door]:dag(0)}:{}}else if(orig.tekst!==n.tekst||(orig.project||'')!==n.project)d.akkoord={}}
+ if(c==='taken'&&d.status!=='vast')d.nodig='';
+ if(await wr(c,id||nid(),d)){cur=null;$('dlg').close();toast('Opgeslagen')}else $('ok').disabled=false}
+async function weg(c,id){
+ const n=c==='bedrijven'&&L('projecten').concat(L('mensen')).filter(x=>x.bedrijf===id).length;if(n)return toast('Verplaats eerst de projecten en medewerkers van dit bedrijf.');
+ const w=[[c,id,S[c][id]]];if(c==='projecten')for(const k of['taken','bestanden','afspraken'])for(const i in S[k])if(S[k][i].project===id)w.push([k,i,S[k][i]]);
+ $('dlg').close();for(const[k,i]of w)if(!await wr(k,i,0,'delete'))return;
+ if(c==='projecten')location.hash='projecten';
+ toast(w.length>1?`Verwijderd, met ${w.length-1} taken, bestanden en afspraken`:'Verwijderd',async()=>{for(const[k,i,d]of w)await wr(k,i,d)})}
+async function wis(){ // voorbeelden waar echte gegevens naar verwijzen blijven staan
+ const nodig=new Set;let g=1;const ref=d=>[d.bedrijf,d.lead,d.project,d.wie,d.door];
+ while(g){g=0;for(const c of COLS)for(const d of L(c))if(!d.vb||nodig.has(d.id))for(const r of ref(d))if(r&&!nodig.has(r)){nodig.add(r);g=1}}
+ const w=COLS.flatMap(c=>L(c).filter(d=>d.vb&&!nodig.has(d.id)).map(d=>[c,d.id,S[c][d.id]]));
+ for(const[c,i]of w)if(!await wr(c,i,0,'delete'))return;
+ toast(w.length?'Voorbeelden gewist':'Deze voorbeelden zijn in gebruik. Pas ze aan of verwijder ze los.',w.length&&(async()=>{for(const[c,i,d]of w)await wr(c,i,d)}))}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,c,id}=b.dataset;
+ if(a==='new')open(c,'',{...(b.dataset.wie&&{wie:b.dataset.wie,status:'bezig'}),...(b.dataset.project&&{project:b.dataset.project})});
+ if(a==='edit')open(c,id);if(a==='versie')open(c,id,{},1);if(a==='sluit')$('dlg').close();if(a==='weg')weg(c,id);if(a==='wis')wis();
+ if(a==='los')await wr(c,id,{status:'bezig',nodig:''},'update')&&toast('Taak staat weer op Bezig');
+ if(a==='eens')wr(c,id,{akkoord:{[ik]:dag(0)}},'update');if(a==='oneens')wr(c,id,{akkoord:{[ik]:''}},'update');
+ if(a==='vul'){b.disabled=true;const v=voorbeeld();for(const k of COLS)for(const i in v[k])if(!await wr(k,i,v[k][i]))return}});
+document.addEventListener('change',async e=>{const id=e.target.dataset?.st;if(!id)return;const s=e.target.value;
+ if(s==='vast')return open('taken',id,{status:'vast'});if(!await wr('taken',id,{status:s,nodig:''},'update'))render()});
+$('dlg').addEventListener('close',()=>{cur=null;render()});
+$('zoek').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};$('bedrijf').onchange=e=>{filt=e.target.value;render()};
+$('ik').onchange=e=>{ik=e.target.value;ls.set('sw-ik',ik);render()};
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+const demo=()=>{if(mode==='laden'){mode='demo';S=voorbeeld();render()}};
+let her=null;const hot=window.claude?.hot;
+function terug(){if(!her||!S)return;const h=her;her=null;q=h.q||'';$('zoek').value=q;filt=h.filt||'';render();if(h.cur&&(!h.cur.id||S[h.cur.c]?.[h.cur.id]))open(h.cur.c,h.cur.id,h.cur.v,h.cur.versie)}
+hot?.snapshot?.(()=>({q,filt,cur:cur&&{c:cur.c,id:cur.id,versie:cur.versie,v:vals()}}));
+hot?.ready?.(d=>{if(d&&Object.keys(d).length){her=d;terug()}});
+(async()=>{
+ if(!window.claude?.use)return demo();
+ const t=setTimeout(demo,4000);claude.use('assets').then(a=>assets=a,()=>{});
+ try{db=await claude.use('db')}catch{}
+ if(!db){clearTimeout(t);return demo()}
+ clearTimeout(t);const traag=setTimeout(()=>{if(mode!=='db')$('main').innerHTML='<p>De gegevens zijn nog niet bereikbaar. We blijven het proberen.</p>'},10000);
+ const nw={},ok=new Set;
+ for(const c of COLS)db.collection(c).onSnapshot(s=>{
+  nw[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(s.docs.length||!s.metadata.fromCache)ok.add(c);
+  if(ok.size<COLS.length)return;clearTimeout(traag);
+  if(mode!=='db'){if(cur)$('dlg').close();mode='db'}S=nw;render();terug()},
+  ()=>{clearTimeout(traag);toast('De verbinding met de gegevens is weg. Open de pagina opnieuw.');if(!S)$('main').innerHTML='<p>De gegevens zijn niet te openen. Vraag de eigenaar om toegang.</p>'})
+})();
+}</script></body></html>
