@@ -74,7 +74,7 @@ form{display:grid;gap:14px;margin-top:16px}.knop{display:flex;flex-wrap:wrap;gap
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="band"><div class="top"><b><i><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.5-4 3-6 5.5-6s3.5 1 4 2.5c.5-1.5 1.5-2.5 4-2.5s5 2 5.5 6"/></svg></i>Samenwerkplek</b><nav id="nav" aria-label="Onderdelen"></nav></div></header>
-<div id="hero" class="band"><h1 id="ht">Wie doet <mark>wat</mark></h1><p id="hs">De werkplek wordt geladen…</p><div id="ha"></div>
+<div id="hero" class="band"><h1 id="ht">Wie doet wat</h1><p id="hs">De werkplek wordt geladen…</p><div id="ha"></div>
 <section id="paneel" aria-labelledby="pt" hidden><h2 id="pt">Kies een bedrijf</h2>
 <div class="velden"><label>Zoeken<input id="zoek" type="search" placeholder="Persoon, project, taak of bestand"></label><label>Ik ben<select id="ik"></select></label></div>
 <div id="tegels"></div></section></div>
@@ -126,7 +126,7 @@ const leeg=(t,a='')=>`<div class="leeg"><p>${t}</p>${a}</div>`;
 function vWie(){
  const tk=L('taken').filter(t=>!filt||pb(t.project)===filt||S.mensen[t.wie]?.bedrijf===filt);
  const v=tk.filter(t=>t.status==='vast'),open=tk.filter(t=>t.status==='bezig'||t.status==='vast');
- let h=kop('Wie doet <mark>wat</mark>',btn('new','Taak toevoegen',X('taken'),'vol'),'Zie in één oogopslag waar iedereen aan werkt en waar iemand hulp nodig heeft.');
+ let h=kop('Wie doet wat',btn('new','Taak toevoegen',X('taken'),'vol'),'Zie in één oogopslag waar iedereen aan werkt en waar iemand hulp nodig heeft.');
  if(v.length&&!q)h+=`<section class="alarm"><div class="wie"><span class="ic">${I('let')}</span><h2><strong>${v.length}</strong> ${v.length===1?'taak loopt':'taken lopen'} vast</h2></div><ul>${v.map(t=>`<li><div>${btn('edit',E(t.titel),X('taken',t.id),'los')}<br><small>${E(wie(t.wie))}, ${E(pj(t.project))}</small>${t.nodig?`<br>Nodig: ${E(t.nodig)}`:''}</div>${btn('los','Opgelost',X('taken',t.id))}</li>`).join('')}</ul></section>`;
  const ms=L('mensen').map(m=>({m,t:open.filter(t=>t.wie===m.id)})).sort((a,b)=>!!b.t.length-!!a.t.length||byN(a.m,b.m)).filter(({m,t})=>(!filt||m.bedrijf===filt||t.length)&&has(m.naam,m.rol,...t.map(t=>t.titel+' '+pj(t.project))));
  const nie=tk.filter(t=>!S.mensen[t.wie]&&t.status!=='klaar'&&has(t.titel,pj(t.project)));
